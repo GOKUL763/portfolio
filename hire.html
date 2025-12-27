@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hire Me — Contact</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* Minimal additional styling to ensure form is readable */
+      .hire-container{max-width:720px;margin:60px auto;padding:24px;background:rgba(255,255,255,0.03);border-radius:8px}
+      .hire-container h2{margin-bottom:12px}
+      .hire-row{display:flex;gap:12px}
+      .hire-row .col{flex:1}
+      label{display:block;margin:8px 0 6px;font-weight:600}
+      input[type=text],input[type=email],textarea{width:100%;padding:10px;border-radius:6px;border:1px solid #ccc}
+      textarea{min-height:140px}
+      .hire-actions{margin-top:14px}
+      .hire-actions a{margin-left:12px}
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="logo">Gokul.</a>
+    </header>
+
+    <main class="hire-container">
+      <h2>Hire Me — Project Details</h2>
+      <p>Please fill the details below and click <strong>Submit</strong>. This will open your email client with the filled information so you can send it directly.</p>
+
+      <form id="hireForm">
+        <div class="hire-row">
+          <div class="col">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" placeholder="Full name" required>
+          </div>
+          <div class="col">
+            <label for="email">Your Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <label for="company">Company (optional)</label>
+        <input id="company" name="company" type="text" placeholder="Company name">
+
+        <label for="budget">Estimated Budget</label>
+        <input id="budget" name="budget" type="text" placeholder="e.g. $500 - $2000">
+
+        <label for="reason">Reason / Short Description</label>
+        <input id="reason" name="reason" type="text" placeholder="Why do you need this project?">
+
+        <label for="details">Project Details</label>
+        <textarea id="details" name="details" placeholder="Describe the project, timeline, deliverables..."></textarea>
+
+        <div class="hire-actions">
+          <button type="submit">Submit</button>
+          <a href="index.html">Cancel</a>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      document.getElementById('hireForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const company = document.getElementById('company').value.trim();
+        const budget = document.getElementById('budget').value.trim();
+        const reason = document.getElementById('reason').value.trim();
+        const details = document.getElementById('details').value.trim();
+
+        const subject = encodeURIComponent('Hire request from ' + (name || 'Website visitor'));
+        const bodyLines = [
+          'Name: ' + name,
+          'Email: ' + email,
+          'Company: ' + company,
+          'Estimated budget: ' + budget,
+          'Reason: ' + reason,
+          '',
+          'Project details:',
+          details
+        ];
+        const body = encodeURIComponent(bodyLines.join('\n'));
+
+        // opens user's default mail client with prefilled subject and body
+        window.location.href = 'mailto:sgokulsgokul6@gmail.com?subject=' + subject + '&body=' + body;
+      });
+    </script>
+  </body>
+</html>

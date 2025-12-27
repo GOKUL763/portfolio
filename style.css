@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box ;
+    font-family: 'Poppins' , sans-serif;
+}
+
+body {
+    color: white;
+    background-color: #041d2d; /* page background matching the home photo theme */
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0 ;
+    width: 100%;
+    padding: 20px 10%  ;
+    background: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    color:white;
+    text-decoration: none  ;
+    font-weight: 600;
+}
+
+.navbar a{
+    font-size: 18px;
+    color: white;
+    text-decoration: none ;
+    font-weight: 500;
+    margin-left: 35px;
+    transition: 500ms;
+}
+
+.navbar a:hover,
+.navbar a.active{
+    color:aqua;
+}
+
+.home {
+    display: flex;
+    background-color: #041d2d; /* fallback color matching photo theme */
+    background: url('wall.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    align-items: center;
+    height: 100vh;
+    padding: 0 10%;
+}
+
+/* Hire form buttons: match .btn-box button styles and hover effect */
+.hire-actions button,
+.hire-actions a {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 18px;
+    height: 44px;
+    background: aqua;
+    border: 2px solid aqua;
+    border-radius: 8px;
+    font-size: 16px;
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 1;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.hire-actions a { /* cancel link styled as secondary */
+    background: transparent;
+    color: aqua;
+}
+.hire-actions a:hover { color: black; }
+
+.hire-actions button::before,
+.hire-actions a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: black;
+    z-index: -1;
+    transition: .25s;
+}
+.hire-actions button:hover::before { width: 100%; }
+.hire-actions a::before { background: aqua; }
+.hire-actions a:hover::before { width: 100%; }
+
+
+.home-content {
+    background: transparent;
+    max-width: 600px;
+}
+.home-content h1 {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.home-content h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: aqua;
+}
+.home-content p {
+    font-size: 16px;
+    margin: 20px 0 40px;
+}
+.home-content .btn-box {
+    display: flex;
+    justify-content: space-between;
+    width: 345px;
+    height: 50px;
+}
+
+.btn-box a {
+    position: relative;
+    display:  inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 100%;
+    background: aqua;
+    border: 2px solid aqua;
+    border-radius: 8px;
+    font-size: 19px;
+    color:black;
+    text-decoration: none ;
+    font-weight: 600 ;
+    letter-spacing: 1px;
+    z-index: 1;
+    overflow: hidden;
+    transition: .25s;
+}
+.btn-box a:hover {
+    color: aqua;
+}
+.btn-box a:nth-child(2) {
+    background: transparent;
+    color: aqua;
+}
+.btn-box a:nth-child(2):hover {
+    color: black;
+}
+.btn-box a:nth-child(2)::before {
+    background: aqua;
+}
+.btn-box a::before {
+    content: '';
+    position:absolute;
+    top: 0;
+    left:0 ;
+    width: 0;
+    height: 100%;
+    background: black;
+    z-index: -1;
+    transition: .25s;
+}
+.btn-box a:hover::before {
+    width: 100%;
+}
+
+.home-sci {
+    position: absolute;
+    bottom: 40px;
+    width: 250px;
+    display: flex;
+    justify-content: space-between;
+}
+.home-sci a {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 2px solid aqua;
+    border-radius: 50%;
+    font-size: 20px;
+    color: aqua;
+    text-decoration: none ;
+    z-index: 1;
+    overflow: hidden;
+    transition: .25s;
+}
+.home-sci a:hover {
+    color: black;
+}
+.home-sci a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: aqua;
+    z-index: -1;
+    transition: .25s;
+}
+.home-sci a:hover::before {
+    width: 100%;
+
+}
+
+/* About (single-column) styles */
+.about{
+    min-height: 100vh;
+    padding: 110px 10% 80px;
+    background-color: rgb(13, 28, 38);
+    color: white;
+}
+.about .container{max-width:980px;margin:0 auto}
+.about-main .card{background:rgba(4,29,45,0.95);padding:24px;border-radius:10px}
+.about-main h2{margin:0 0 12px}
+.about-main h3{margin-top:18px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:disc inside}
+.actions{margin-top:18px;display:flex;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;background:aqua;border:2px solid aqua;border-radius:8px;color:black;text-decoration:none;font-weight:600}
+.btn-outline{background:transparent;color:aqua;border:2px solid aqua}
+.btn-outline:hover{color:black}
+
+/* About page background and embed styles */
+.about {
+    min-height: 100vh;
+    padding: 110px 10% 80px;
+    background-color: rgb(13, 28, 38); /* user requested color */
+    color: white;
+}
+.about .container{max-width:1200px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+.about-side .card{background:transparent;padding:8px}
+.about-main .card{background:rgba(4,29,45,0.9);padding:24px;border-radius:10px}
+.about-side .name{font-size:20px;margin:0;color:aqua}
+.about-side .title{margin:6px 0 12px;color:#cfeef0}
+.contact p{margin:6px 0;color:#cfeef0}
+.about-main h2{margin:0 0 12px}
+.about-main h3{margin-top:18px}
+.skills{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:8px;list-style:disc inside}
+.actions{margin-top:18px;display:flex;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;background:aqua;border:2px solid aqua;border-radius:8px;color:black;text-decoration:none;font-weight:600}
+.btn-outline{background:transparent;color:aqua;border:2px solid aqua}
+.btn-outline:hover{color:black}
